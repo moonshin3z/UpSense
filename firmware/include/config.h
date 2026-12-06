@@ -1,13 +1,23 @@
 #pragma once
 // ============================================================
-//  Configuración del monitor. Edita esto antes de compilar.
+//  Configuración del monitor. Las opciones locales van en config.local.h.
 // ============================================================
 
 // --- WiFi ---------------------------------------------------
 // Si no logra conectarse en WIFI_TIMEOUT_MS, levanta su propia red
 // (modo punto de acceso) para que el demo funcione sin internet.
+#if defined(__has_include)
+#if __has_include("config.local.h")
+#include "config.local.h"
+#endif
+#endif
+
+#ifndef WIFI_SSID
 #define WIFI_SSID        "TU_RED"
+#endif
+#ifndef WIFI_PASSWORD
 #define WIFI_PASSWORD    "TU_CLAVE"
+#endif
 #define WIFI_TIMEOUT_MS  15000
 #define AP_SSID          "MonitorAire"
 #define AP_PASSWORD      "aire1234"      // mínimo 8 caracteres

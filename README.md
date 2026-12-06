@@ -94,13 +94,14 @@ Necesitas [PlatformIO](https://platformio.org/).
 
 ```bash
 cd firmware
-# 1) En include/config.h cambia WIFI_SSID y WIFI_PASSWORD por los de tu red
+cp include/config.local.h.example include/config.local.h
+# Edita include/config.local.h con el nombre y la clave de tu red
 pio run -t upload       # sube el firmware
 pio run -t uploadfs     # sube la app web (../dashboard) a la memoria del ESP32
 pio device monitor      # muestra la IP y las lecturas
 ```
 
-No subas tu clave de WiFi real a GitHub: el repositorio trae `TU_RED` / `TU_CLAVE` de ejemplo.
+`config.local.h` está ignorado por Git para que tu clave WiFi no se publique por accidente. El firmware sigue usando los valores `TU_RED` / `TU_CLAVE` de `config.h` cuando el archivo local no existe.
 
 ## Usarlo
 

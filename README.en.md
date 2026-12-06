@@ -105,13 +105,14 @@ You need [PlatformIO](https://platformio.org/).
 
 ```bash
 cd firmware
-# 1) In include/config.h, replace WIFI_SSID and WIFI_PASSWORD with your network's
+cp include/config.local.h.example include/config.local.h
+# Edit include/config.local.h with your network name and password
 pio run -t upload       # uploads the firmware
 pio run -t uploadfs     # uploads the web app (../dashboard) to the ESP32's flash
 pio device monitor      # shows the IP and the readings
 ```
 
-Don't commit your real WiFi password: the repository ships with `TU_RED` / `TU_CLAVE` placeholders.
+Git ignores `config.local.h` so your WiFi password is not published by accident. The firmware still uses the `TU_RED` / `TU_CLAVE` defaults from `config.h` when the local file is absent.
 
 ## Use it
 

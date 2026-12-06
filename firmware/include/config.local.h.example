@@ -1,0 +1,6 @@
+#pragma once
+
+// Copia este archivo como config.local.h y usa los datos de tu red.
+// config.local.h está ignorado por Git para evitar publicar la clave.
+#define WIFI_SSID        "NOMBRE_DE_TU_RED"
+#define WIFI_PASSWORD    "CLAVE_DE_TU_RED"
