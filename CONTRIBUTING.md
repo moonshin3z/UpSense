@@ -27,12 +27,13 @@ Look for issues labeled [`good first issue`](https://github.com/moonshin3z/UpSen
 
 ```bash
 sh firmware/test/host/correr.sh          # firmware logic on your PC (needs g++ or clang++)
+python3 calibracion/sincronizar.py --revisar # model copies match their sources
 cd calibracion
 python3 pruebas/probar_c.py              # C model matches Python
 node pruebas/probar_js.mjs               # JS model matches Python
 ```
 
-If you change the model in `calibracion/python/`, regenerate the test vectors with `python3 pruebas/generar_vectores.py` and the C header with `python3 python/exportar_c.py`, then run the parity tests again. The firmware and dashboard use copies of these files, so also copy `calibracion/c/*.h` to `firmware/include/` and `calibracion/js/ventana-calib.js` and `calibracion/modelos/modelo.json` to `dashboard/`.
+If you change the model in `calibracion/python/`, regenerate the test vectors with `python3 pruebas/generar_vectores.py` and the C header with `python3 python/exportar_c.py`, then run the parity tests again. The firmware and dashboard use copies of these files, so update them with `python3 calibracion/sincronizar.py`. Use `--revisar` to check them without changing files.
 
 ## Style
 
@@ -74,12 +75,13 @@ Si es tu primera vez, busca los issues con la etiqueta [`good first issue`](http
 
 ```bash
 sh firmware/test/host/correr.sh          # lógica del firmware en tu PC (g++ o clang++)
+python3 calibracion/sincronizar.py --revisar # las copias coinciden con sus fuentes
 cd calibracion
 python3 pruebas/probar_c.py              # el modelo en C coincide con Python
 node pruebas/probar_js.mjs               # el modelo en JS coincide con Python
 ```
 
-Si cambias el modelo en `calibracion/python/`, regenera los vectores con `python3 pruebas/generar_vectores.py` y el header de C con `python3 python/exportar_c.py`, y vuelve a correr las pruebas de paridad. El firmware y el dashboard usan copias de esos archivos: copia también `calibracion/c/*.h` a `firmware/include/`, y `calibracion/js/ventana-calib.js` y `calibracion/modelos/modelo.json` a `dashboard/`.
+Si cambias el modelo en `calibracion/python/`, regenera los vectores con `python3 pruebas/generar_vectores.py` y el header de C con `python3 python/exportar_c.py`, y vuelve a correr las pruebas de paridad. El firmware y el dashboard usan copias de esos archivos: actualízalas con `python3 calibracion/sincronizar.py`. Usa `--revisar` para comprobarlas sin modificar archivos.
 
 ## Estilo
 

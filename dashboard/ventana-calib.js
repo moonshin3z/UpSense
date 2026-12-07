@@ -1,5 +1,5 @@
 /*
- * ventana-calib.js · núcleo científico de Ventana para el dashboard
+ * ventana-calib.js · núcleo científico de UpSense para el dashboard
  *
  * Dos hallazgos convertidos en código:
  *  1. Sitarek et al. 2026 (Sensors 26:6718, doi:10.3390/s26216718):

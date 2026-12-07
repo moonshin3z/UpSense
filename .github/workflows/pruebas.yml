@@ -18,6 +18,8 @@ jobs:
           node-version: "20"
       - name: Firmware (lógica en la PC)
         run: sh firmware/test/host/correr.sh
+      - name: Copias del modelo sincronizadas
+        run: python3 calibracion/sincronizar.py --revisar
       - name: Paridad Python = C
         working-directory: calibracion
         run: python3 pruebas/probar_c.py
