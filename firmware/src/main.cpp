@@ -172,7 +172,7 @@ void handleHistory() {
 // El dashboard manda su decisión (con el modelo ML) para que la tira LED la muestre.
 void handleSemaforo() {
   cors();
-  Accion a = accionDesdeTexto(server.arg("accion"));
+  VentanaAccion a = accionDesdeTexto(server.arg("accion"));
   uint32_t ttl = server.hasArg("ttl") ? constrain(server.arg("ttl").toInt(), 5, 600) : 60;
   semaforo.forzar(a, ttl * 1000UL);
   server.send(200, "application/json", String("{\"ok\":true,\"accion\":\"") + accionTexto(a) + "\"}");
@@ -250,7 +250,8 @@ void setup() {
   server.on("/api/history", HTTP_GET, handleHistory);
   server.on("/api/co2/abc", HTTP_POST, handleAbc);
   server.on("/api/semaforo", HTTP_POST, handleSemaforo);
-  server.serveStatic("/", LittleFS, "/").setDefaultFile("index.html");
+  server.serveStatic("/", LittleFS, "/index.html");
+  server.serveStatic("/", LittleFS, "/");
   server.onNotFound([]() { cors(); server.send(404, "text/plain", "no encontrado"); });
   server.begin();
   lastHistMs = millis();

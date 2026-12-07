@@ -24,3 +24,22 @@ jobs:
       - name: Paridad Python = JS
         working-directory: calibracion
         run: node pruebas/probar_js.mjs
+
+  compilar-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-platformio-${{ hashFiles('firmware/platformio.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-platformio-
+      - name: Instalar PlatformIO
+        run: pip install platformio
+      - name: Compilar firmware
+        working-directory: firmware
+        run: pio run
